@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+
+<!DOCTYPE suppressions PUBLIC
+  "-//Checkstyle//DTD SuppressionFilter Configuration 1.2//EN"
+  "https://checkstyle.org/dtds/suppressions_1_2.dtd">
+
+<suppressions>
+    <suppress files="(?:_\.java$)" checks="FileTabCharacter"/>
+    <suppress files="(?:_\.java$)" checks="WhitespaceAround"/>
+    <suppress files="(?:_\.java$)" checks="Indentation"/>
+    <suppress files="(?:_\.java$)" checks="FileTabCharacter"/>
+    <suppress files="(?:_\.java$)" checks="ImportOrder"/>
+    <suppress files="(?:_\.java$)" checks="LineLength"/>
+    <suppress files="\.settings.*" checks="."/>
+    <suppress files="target.*" checks="."/>
+    <suppress files="\.idea.*" checks="."/>
+    <suppress files="\.git.*" checks="."/>
+    <suppress files="\.project" checks="."/>
+</suppressions>

@@ -1,3 +1,10 @@
 {
-    "java.compile.nullAnalysis.mode": "automatic"
+  "java.compile.nullAnalysis.mode": "automatic",
+  "maven.terminal.favorites": [
+    {
+      "command": "validate -P checkstyle",
+      "debug": false
+    }
+],
+"java.configuration.updateBuildConfiguration": "interactive"
 }
