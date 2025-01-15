@@ -1,4 +1,4 @@
-package com.newsletter.entities;
+package com.newsletter.entities.cliente;
 
 import java.time.LocalDate;
 

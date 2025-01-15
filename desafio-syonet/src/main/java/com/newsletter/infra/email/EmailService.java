@@ -1,4 +1,4 @@
-package com.newsletter.infra.email;
+/* package com.newsletter.infra.email;
 
 import com.amazonaws.services.simpleemail.AmazonSimpleEmailService;
 import com.amazonaws.services.simpleemail.AmazonSimpleEmailServiceClientBuilder;
@@ -51,3 +51,4 @@ public class EmailService {
 }
 
 
+ */

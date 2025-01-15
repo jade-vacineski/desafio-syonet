@@ -1,6 +1,6 @@
 package com.newsletter.infra.email.repositories;
 
-import com.newsletter.entities.Cliente;
+import com.newsletter.entities.cliente.Cliente;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;

@@ -1,7 +1,7 @@
 package com.newsletter.services.cliente;
 
 import com.newsletter.dtos.cliente.ClienteDto;
-import com.newsletter.entities.Cliente;
+import com.newsletter.entities.cliente.Cliente;
 import com.newsletter.infra.email.repositories.ClienteRepository;
 
 import org.springframework.beans.factory.annotation.Autowired;
