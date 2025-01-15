@@ -31,7 +31,6 @@ public class ClienteDto {
     @Email(message = "E-mail inválido")
     private String email;
     
-    @NotNull(message = "Data de nascimento deve ser preenchida")
     @Past(message = "Data de nascimento inválida")
     @JsonFormat(pattern = "MM-dd-yyyy")
     private LocalDate dataNascimento;
