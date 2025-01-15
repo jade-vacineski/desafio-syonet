@@ -1,4 +1,4 @@
-package com.newsletter.dtos;
+package com.newsletter.dtos.cliente;
 
 import java.time.LocalDate;
 
@@ -33,7 +33,7 @@ public class ClienteDto {
     
     @NotNull(message = "Data de nascimento deve ser preenchida")
     @Past(message = "Data de nascimento inválida")
-    @JsonFormat(pattern = "dd/MM/yyyy")
+    @JsonFormat(pattern = "MM-dd-yyyy")
     private LocalDate dataNascimento;
 
 }
