@@ -31,7 +31,7 @@ public class ClienteDto {
     private String email;
     
     @Past(message = "Data de nascimento inválida")
-    @JsonFormat(pattern = "MM-dd-yyyy")
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
     private LocalDate dataNascimento;
 
 }

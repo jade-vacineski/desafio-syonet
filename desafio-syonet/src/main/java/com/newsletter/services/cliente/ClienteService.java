@@ -1,5 +1,7 @@
 package com.newsletter.services.cliente;
 
+import java.util.List;
+
 import com.newsletter.dtos.cliente.ClienteDto;
 import com.newsletter.entities.cliente.Cliente;
 import com.newsletter.infra.repositories.cliente.ClienteRepository;
@@ -21,4 +23,14 @@ public class ClienteService {
                 
         return clienteRepository.save(cliente);
     }
+
+    public List<Cliente> listarTodos() {
+        return clienteRepository.findAll();
+    }
+
+    public Cliente buscarPorId(Long id) {
+        return clienteRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Cliente não encontrado"));
+    }
+    
 }
