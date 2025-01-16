@@ -1,4 +1,4 @@
-package com.newsletter.infra.email.repositories.cliente;
+package com.newsletter.infra.repositories.cliente;
 
 import com.newsletter.entities.cliente.Cliente;
 

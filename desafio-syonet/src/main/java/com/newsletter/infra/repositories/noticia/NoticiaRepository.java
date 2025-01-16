@@ -1,4 +1,4 @@
-package com.newsletter.infra.email.repositories.noticia;
+package com.newsletter.infra.repositories.noticia;
 
 import com.newsletter.entities.noticia.Noticia;
 
@@ -9,4 +9,3 @@ import org.springframework.stereotype.Repository;
 public interface NoticiaRepository extends JpaRepository<Noticia, Long>  {
     
 }
-
