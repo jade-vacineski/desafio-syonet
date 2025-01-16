@@ -2,7 +2,7 @@ package com.newsletter.services.noticia;
 
 import com.newsletter.dtos.noticia.NoticiaDto;
 import com.newsletter.entities.noticia.Noticia;
-import com.newsletter.infra.email.repositories.noticia.NoticiaRepository;
+import com.newsletter.infra.repositories.noticia.NoticiaRepository;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
