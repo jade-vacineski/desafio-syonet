@@ -1,0 +1,28 @@
+package com.newsletter.controllers.noticia;
+
+import com.newsletter.dtos.noticia.NoticiaDto;
+import com.newsletter.services.noticia.NoticiaService;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import jakarta.validation.Valid;
+
+@RestController
+@RequestMapping("/noticia")
+public class NoticiaController {
+
+    @Autowired
+    private NoticiaService noticiaService;
+
+    @PostMapping
+    public ResponseEntity<String> cadastrarNoticia(@Valid @RequestBody NoticiaDto noticiaDto) {
+        noticiaService.cadastrarNoticia(noticiaDto);
+        return new ResponseEntity<>("Notícia criada com sucesso", HttpStatus.CREATED);
+    }
+}
