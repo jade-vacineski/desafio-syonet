@@ -1,5 +1,6 @@
 package com.newsletter.entities.noticia;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -25,4 +26,7 @@ public class Noticia {
     private String titulo;
     private String descricao;
     private String link;
+
+    @Column(nullable = false, columnDefinition = "BOOLEAN DEFAULT FALSE")
+    private boolean enviada = false;
 }

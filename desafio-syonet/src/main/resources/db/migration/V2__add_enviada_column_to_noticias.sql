@@ -1,0 +1,9 @@
+ALTER TABLE noticias
+ADD enviada BOOLEAN DEFAULT FALSE;
+
+UPDATE noticias
+SET enviada = FALSE
+WHERE enviada IS NULL;
+
+ALTER TABLE noticias
+ALTER COLUMN enviada SET NOT NULL;
