@@ -1,20 +1,17 @@
 package com.newsletter.config;
 
+import com.amazonaws.auth.AWSStaticCredentialsProvider;
+import com.amazonaws.auth.BasicAWSCredentials;
+import com.amazonaws.regions.Regions;
 import com.amazonaws.services.simpleemail.AmazonSimpleEmailService;
 import com.amazonaws.services.simpleemail.AmazonSimpleEmailServiceClientBuilder;
-import com.amazonaws.services.simpleemail.model.Body;
-import com.amazonaws.services.simpleemail.model.Content;
-import com.amazonaws.services.simpleemail.model.Destination;
-import com.amazonaws.services.simpleemail.model.Message;
-import com.amazonaws.services.simpleemail.model.SendEmailRequest;
-
+import com.amazonaws.services.simpleemail.model.*;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import lombok.extern.slf4j.Slf4j;
-
-@Service
 @Slf4j
+@Service
 public class EmailService {
 
     @Value("${mail.from}")
@@ -23,30 +20,35 @@ public class EmailService {
     @Value("${mail.region.name}")
     private String regionName;
 
-    public boolean sendEmail(String to, String subject, String body) {
+    @Value("${aws.access-key-id}")
+    private String accessKeyId;
 
+    @Value("${aws.secret-access-key}")
+    private String secretAccessKey;
+
+    public boolean sendEmail(String to, String subject, String body) {
         try {
             AmazonSimpleEmailService client = getClient();
             SendEmailRequest request = new SendEmailRequest()
                     .withDestination(new Destination().withToAddresses(to))
                     .withMessage(new Message()
                             .withBody(new Body()
-                                    .withText(new Content().withCharset("UTF-8").withData(body)))
+                                    .withHtml(new Content().withCharset("UTF-8").withData(body))) 
                             .withSubject(new Content().withCharset("UTF-8").withData(subject)))
                     .withSource(mailFrom);
             client.sendEmail(request);
+            return true;
         } catch (Exception e) {
             log.error("ERRO AO ENVIAR EMAIL", e);
             return false;
         }
-
-        return true;
     }
 
-    AmazonSimpleEmailService getClient() {
-
+    private AmazonSimpleEmailService getClient() {
+        BasicAWSCredentials awsCreds = new BasicAWSCredentials(accessKeyId, secretAccessKey);
         return AmazonSimpleEmailServiceClientBuilder.standard()
-                .withRegion(regionName).build();
+                .withRegion(Regions.fromName(regionName))
+                .withCredentials(new AWSStaticCredentialsProvider(awsCreds))
+                .build();
     }
 }
-
