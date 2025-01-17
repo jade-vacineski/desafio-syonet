@@ -26,6 +26,7 @@ public class NoticiaDto {
     @Size(max = 500, message = "A descrição pode ter no máximo 255 caracteres")
     private String descricao;
 
-    @Pattern(regexp = "^(https?://)?(www\\.)?[a-zA-Z0-9-]+\\.[a-zA-Z]{2,6}(/\\S*)?$", message = "Link inválido")
+    @NotBlank
+    @Pattern(regexp = "^(https?://)?(www\\.)?[a-zA-Z0-9-]+(\\.[a-zA-Z]{2,6})+(/\\S*)?$", message = "Link inválido")
     private String link;
 }
