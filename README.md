@@ -84,3 +84,5 @@ Use o **Postman** ou qualquer outra ferramenta de teste de API para validar os e
 - **Método:** GET  
 - **URL:** `http://localhost:8080/noticia/1/enviar-email/4`
 
+### Email recebido
+![Email Recebido](/Screenshot%202025-01-16%20224649.png)
