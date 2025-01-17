@@ -44,7 +44,7 @@ public class EmailService {
         }
     }
 
-    private AmazonSimpleEmailService getClient() {
+    public AmazonSimpleEmailService getClient() {
         BasicAWSCredentials awsCreds = new BasicAWSCredentials(accessKeyId, secretAccessKey);
         return AmazonSimpleEmailServiceClientBuilder.standard()
                 .withRegion(Regions.fromName(regionName))

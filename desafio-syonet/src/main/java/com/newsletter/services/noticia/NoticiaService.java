@@ -43,7 +43,7 @@ public class NoticiaService {
         emailService.sendEmail(cliente.getEmail(), "Notícias do dia", corpoEmail);
     }
 
-    @Scheduled(cron = "*/30 * * * * *") 
+    @Scheduled(cron = "0 0 8 * * *", zone = "America/Sao_Paulo") 
     public void enviarNoticiasDiarias() {
         List<Cliente> clientes = clienteRepository.findAll();
         List<Noticia> noticias = noticiaRepository.findAll();
