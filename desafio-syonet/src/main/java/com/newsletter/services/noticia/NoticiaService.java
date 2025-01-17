@@ -61,5 +61,9 @@ public class NoticiaService {
         return noticiaRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Cliente não encontrado"));
     }
+
+    public List<Noticia> listarTodos() {
+        return noticiaRepository.findAll();
+    }
 }
 

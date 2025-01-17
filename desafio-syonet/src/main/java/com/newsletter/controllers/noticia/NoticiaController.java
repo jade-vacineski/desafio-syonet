@@ -1,5 +1,7 @@
 package com.newsletter.controllers.noticia;
 
+import java.util.List;
+
 import com.newsletter.dtos.noticia.NoticiaDto;
 import com.newsletter.entities.cliente.Cliente;
 import com.newsletter.entities.noticia.Noticia;
@@ -41,6 +43,12 @@ public class NoticiaController {
         Noticia noticia = noticiaService.buscarPorId(noticiaId);
         noticiaService.enviarNoticiaPorId(noticiaId, cliente);
         return "Email enviado para o cliente com ID " + clienteId + " sobre a notícia com ID " + noticiaId;
+    }
+
+    @GetMapping
+    public ResponseEntity<List<Noticia>> listarNoticias() {
+        List<Noticia> noticias = noticiaService.listarTodos();
+        return new ResponseEntity<>(noticias, HttpStatus.OK);
     }
 
 }
